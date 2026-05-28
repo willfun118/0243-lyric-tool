@@ -1,0 +1,521 @@
+/* Modern Web Design Tokens */
+:root {
+  --bg-primary: #f8fafc;
+  --bg-frame: #ffffff;
+  --bg-gutter: #f8fafc;
+  --bg-toolbar: #f1f5f9;
+  
+  --border-color: #e2e8f0;
+  --border-dark: #0f172a;
+  
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-light: #eff6ff;
+  
+  --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editor: 'JetBrains Mono', 'Fira Code', Consolas, Monaco, monospace;
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+  
+  --line-height-editor: 32px;
+}
+
+/* Global Reset and Body */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  /* Subtle dot-grid background */
+  background-image: radial-gradient(#cbd5e1 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  background-position: center center;
+  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-ui);
+  color: var(--text-main);
+  overflow: hidden;
+}
+
+/* Strict Mobile Frame Viewport */
+.mobile-frame {
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  background-color: var(--bg-frame);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+/* App Header */
+.app-header {
+  padding: 12px 16px;
+  background: var(--bg-frame);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.header-action-btn {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-badge {
+  background-color: var(--text-main);
+  color: var(--bg-frame);
+  font-family: var(--font-editor);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.app-header h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.01em;
+}
+
+.app-header .subtitle {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-weight: 400;
+}
+
+/* Row-Based Workspace Layout (Top 50%) */
+.workspace-container {
+  height: 42%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background-color: var(--bg-frame);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.workspace-headers {
+  display: flex;
+  background-color: #fafbfb;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex-shrink: 0;
+}
+
+.col-header {
+  flex: 1;
+  padding: 6px 12px;
+  text-align: center;
+}
+
+.gutter-header {
+  width: 36px;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  background-color: var(--bg-gutter);
+}
+
+.workspace {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  scrollbar-width: none; /* Hide scrollbars for clean app mockup look */
+}
+
+.workspace::-webkit-scrollbar {
+  display: none;
+}
+
+.workspace-rows {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+/* Row elements */
+.workspace-row {
+  display: flex;
+  align-items: stretch; /* Stretch children cells to equal row height */
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-frame);
+  transition: background-color 0.1s ease;
+}
+
+.workspace-row.active-row {
+  background-color: #fafcff;
+}
+
+.lyrics-cell {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  border-right: 1px solid var(--border-color);
+}
+
+.tones-cell {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  background-color: #fafbfc;
+}
+
+.line-number-cell {
+  width: 36px;
+  min-width: 36px;
+  background-color: var(--bg-gutter);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 6px; /* Perfectly matches textarea padding-top */
+  font-family: var(--font-editor);
+  font-size: 0.78rem;
+  color: var(--text-light);
+  user-select: none;
+  border-right: 1px solid var(--border-color);
+  transition: color 0.1s ease, font-weight 0.1s ease;
+}
+
+.workspace-row.active-row .line-number-cell {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Textareas inside cells */
+.row-textarea {
+  width: 100%;
+  border: none;
+  resize: none;
+  outline: none;
+  background: transparent;
+  padding: 6px 12px;
+  font-size: 15px;
+  line-height: 20px;
+  box-sizing: border-box;
+  white-space: pre-wrap; /* Enables wrapping */
+  word-break: break-all; /* Wraps correctly on CJK boundaries */
+  overflow-wrap: break-word;
+  overflow: hidden; /* Prevent internal scrollbars */
+  height: 32px; /* Dynamically managed by JS */
+}
+
+.row-textarea::placeholder {
+  color: #cbd5e1;
+  opacity: 1;
+}
+
+.lyric-input {
+  font-family: var(--font-ui);
+  font-weight: 400;
+  color: var(--text-main);
+}
+
+.tone-input {
+  font-family: var(--font-editor);
+  font-weight: 500;
+  color: var(--text-main);
+  letter-spacing: 0.05em;
+  caret-color: var(--text-main);
+}
+
+/* Focus Styling */
+.lyrics-cell:focus-within {
+  background-color: rgba(37, 99, 235, 0.02);
+}
+
+.tones-cell:focus-within {
+  background-color: rgba(37, 99, 235, 0.03);
+}
+
+/* Toolbar & Action Control */
+.app-toolbar {
+  height: 48px;
+  background-color: var(--bg-toolbar);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.toolbar-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.action-icon-btn {
+  background: var(--bg-frame);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0 12px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+}
+
+.btn-text {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.action-icon-btn:hover {
+  background-color: #fafafa;
+  border-color: var(--text-light);
+}
+
+.action-icon-btn:active {
+  transform: scale(0.95);
+  background-color: #f1f5f9;
+}
+
+/* Custom Keypad Container (Bottom half of screen) */
+.keypad-container {
+  flex: 1;
+  background-color: #fcfcfd;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.keypad-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+}
+
+.keypad-row {
+  display: flex;
+  gap: 12px;
+}
+
+/* Keypad rows heights layout to fill bottom section perfectly */
+.row-1 {
+  height: 38%;
+  justify-content: center;
+}
+
+.row-2 {
+  height: 38%;
+}
+
+.row-3 {
+  height: 24%;
+}
+
+/* Custom Keypad Buttons */
+.keypad-btn {
+  background-color: var(--bg-frame);
+  border: 1.5px solid var(--border-dark);
+  color: var(--text-main);
+  border-radius: 12px;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.08s ease, background-color 0.08s ease, box-shadow 0.08s ease;
+  box-shadow: 0 4px 0 var(--border-dark);
+  position: relative;
+  top: -4px; /* Creates the 3D button effect */
+}
+
+.keypad-btn:disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+/* Row 1 and Row 2 buttons: Three equal-width square buttons placed side-by-side */
+.row-1 .keypad-btn, .row-2 .keypad-btn {
+  flex: 1;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.row-1 .keypad-btn svg {
+  stroke: var(--text-main);
+}
+
+.key-symbol {
+  font-size: 1.8rem;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--text-main);
+  position: relative;
+  top: -2px; /* Visual alignment for ⌴ */
+}
+
+/* Row 3 button: Full-width rectangular 'Next line' */
+.key-next-line {
+  width: 100%;
+  height: 100%;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Button Pressed States (3D Action Feel) */
+.keypad-btn:active {
+  top: 0;
+  box-shadow: 0 0 0 var(--border-dark);
+  background-color: #f1f5f9;
+}
+
+.key-next-line:active {
+  background-color: #f1f5f9;
+}
+
+/* Input Focus States */
+.editor-col:focus-within {
+  background-color: #fafcff;
+}
+
+.lyrics-col:focus-within {
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+
+.tones-col:focus-within {
+  box-shadow: inset -2px 0 0 var(--primary);
+}
+
+/* Custom Context Menu styling */
+.context-menu {
+  position: absolute;
+  z-index: 10000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+  padding: 6px;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: context-menu-fade-in 0.12s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: top left;
+}
+
+@keyframes context-menu-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.context-menu-item {
+  background: none;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 8px 12px;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-main);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.08s ease, color 0.08s ease;
+}
+
+.context-menu-item svg {
+  color: var(--text-muted);
+  transition: color 0.08s ease;
+}
+
+.context-menu-item:hover {
+  background-color: var(--bg-primary);
+}
+
+.context-menu-item:hover svg {
+  color: var(--text-main);
+}
+
+.context-menu-item:active {
+  background-color: #f1f5f9;
+}
+
+.context-menu-danger {
+  color: #df1c1c;
+}
+
+.context-menu-danger svg {
+  color: rgba(223, 28, 28, 0.7);
+}
+
+.context-menu-danger:hover {
+  background-color: #fef2f2;
+  color: #df1c1c;
+}
+
+.context-menu-danger:hover svg {
+  color: #df1c1c;
+}
+
+.context-menu-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 4px 6px;
+}
